@@ -966,3 +966,32 @@ dialog h3 {
     display: block;
     margin: 20px 0;
 }
+
+/* 21. NOTIFICATION TOAST */
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+
+    max-width: min(90vw, 350px);
+    padding: 15px 20px;
+
+    color: white;
+    background: #20202A;
+
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+
+    box-shadow: var(--glow-purple);
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px);
+    transition: .3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
