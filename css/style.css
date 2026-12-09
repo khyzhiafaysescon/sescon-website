@@ -995,3 +995,26 @@ dialog h3 {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* 22. RESPONSIVE TABLET DESIGN */
+@media (max-width: 1050px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+    }
+
+    .menu-grid,
+    .feature-container,
+    #passes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reserve-layout {
+        grid-template-columns: 1fr;
+    }
+}
