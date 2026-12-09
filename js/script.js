@@ -309,3 +309,154 @@ $("#viewMore")?.addEventListener("click", () => {
     showAllItems = !showAllItems;
     renderMenu();
 });
+
+// ---------- SHOPPING CART ----------
+
+function saveCart() {
+    saveData("moonbyte_cart", cart);
+    renderCart();
+}
+
+function addToCart(id) {
+    const item = menuItems.find(product => product.id === Number(id));
+
+    if (!item) return;
+
+    const existing = cart.find(product => product.id === item.id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    showToast(item.name + " added to your order!");
+}
+
+function renderCart() {
+    const cartItems = $("#cartItems");
+    const cartCount = $("#cartCount");
+    const cartTotal = $("#cartTotal");
+    const cartEmpty = $("#cartEmpty");
+
+    const totalQuantity = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    const totalPrice = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    if (cartCount) cartCount.textContent = totalQuantity;
+    if (cartTotal) cartTotal.textContent = peso(totalPrice);
+
+    if (cartEmpty) {
+        cartEmpty.hidden = cart.length > 0;
+    }
+
+    if (!cartItems) return;
+
+    cartItems.innerHTML = cart.map(item => `
+        <li class="cart-item">
+            <div>
+                <strong>${item.name}</strong>
+                <p>${peso(item.price)} each</p>
+            </div>
+
+            <div class="quantity-controls">
+                <button
+                    type="button"
+                    data-cart-change="${item.id}"
+                    data-change="-1"
+                    aria-label="Decrease quantity"
+                >−</button>
+
+                <span>${item.quantity}</span>
+
+                <button
+                    type="button"
+                    data-cart-change="${item.id}"
+                    data-change="1"
+                    aria-label="Increase quantity"
+                >+</button>
+            </div>
+
+            <strong>${peso(item.price * item.quantity)}</strong>
+        </li>
+    `).join("");
+}
+
+function changeCartQuantity(id, change) {
+    const item = cart.find(product => product.id === Number(id));
+
+    if (!item) return;
+
+    item.quantity += Number(change);
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== Number(id));
+    }
+
+    saveCart();
+}
+
+$("#cartBtn")?.addEventListener("click", () => {
+    renderCart();
+    openDialog($("#cartDialog"));
+});
+
+$("#placeOrder")?.addEventListener("click", () => {
+    if (!currentUser) {
+        showToast("Please sign in before placing an order.");
+        openDialog($("#authDialog"));
+        return;
+    }
+
+    if (cart.length === 0) {
+        showToast("Your cart is empty.");
+        return;
+    }
+
+    const unit = $("#deliverUnit")?.value.trim();
+
+    if (!unit) {
+        $("#cartMsg").textContent = "Please enter your unit number.";
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    orders.push({
+        id: Date.now(),
+        userId: currentUser.id,
+        items: [...cart],
+        unit,
+        total,
+        date: new Date().toLocaleString()
+    });
+
+    saveData("moonbyte_orders", orders);
+
+    cart = [];
+    saveCart();
+
+    $("#deliverUnit").value = "";
+    $("#cartMsg").textContent = "";
+
+    closeDialog($("#cartDialog"));
+
+    renderAccount();
+    showToast("Order placed successfully! Pay at the counter.");
+});
+
