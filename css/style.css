@@ -903,4 +903,55 @@ dialog h3 {
     margin-top: 20px;
 }
 
+/* 19. ACCOUNT STATUS */
+.status-card {
+    margin: 20px 0;
+    padding: 25px;
+
+    background: #20202A;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.time-left {
+    display: block;
+    margin: 10px 0;
+
+    color: var(--yellow);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.bar {
+    height: 9px;
+    overflow: hidden;
+    background: #393946;
+    border-radius: 20px;
+}
+
+.bar > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--blue)
+    );
+    border-radius: inherit;
+}
+
+.session-note,
+.fine {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.plain-list {
+    padding-left: 20px;
+    color: #D4D4D8;
+}
+
+.plain-list li {
+    margin: 10px 0;
+}
 
