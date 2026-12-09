@@ -698,5 +698,42 @@ input[type="date"] {
     background: var(--purple);
 }
 
+/* 14. BOOKING SUMMARY */
+.summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin: 22px 0;
+    padding: 18px;
+
+    background: #20202A;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.summary-label {
+    display: block;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.summary strong {
+    color: var(--white);
+}
+
+#resPrice,
+.price {
+    color: var(--yellow);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.form-msg {
+    margin-top: 10px;
+    color: var(--blue);
+    font-size: 12px;
+}
 
 
