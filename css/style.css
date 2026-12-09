@@ -769,3 +769,40 @@ input[type="date"] {
 }
 
 
+/* 16. WHY CHOOSE MOONBYTE */
+#highlights {
+    background: var(--black);
+}
+
+#highlights ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    max-width: 900px;
+    margin-top: 30px;
+
+    list-style: none;
+}
+
+#highlights li {
+    padding: 17px;
+
+    color: #E4E4E7;
+    background: var(--card);
+
+    border: 1px solid #30303C;
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+#highlights li::before {
+    content: "✦";
+    margin-right: 12px;
+    color: var(--yellow);
+}
+
+
+
