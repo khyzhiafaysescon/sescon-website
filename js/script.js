@@ -774,3 +774,267 @@ $$("[data-buy]").forEach(button => {
     });
 });
 
+// ---------- RESERVATIONS ----------
+
+function getUnitName(zone, number) {
+    return zones[zone].prefix + number;
+}
+
+function getZoneBookings(zone, date) {
+    return bookings.filter(
+        booking =>
+            booking.zone === zone &&
+            booking.date === date
+    );
+}
+
+function getAvailableUnits(zone, date) {
+    const reserved = getZoneBookings(zone, date).map(
+        booking => booking.unit
+    );
+
+    return Array.from(
+        { length: zones[zone].units },
+        (_, index) => getUnitName(zone, index + 1)
+    ).filter(unit => !reserved.includes(unit));
+}
+
+function renderUnits() {
+    const grid = $("#unitGrid");
+
+    if (!grid) return;
+
+    const date = $("#resDate").value;
+    const zone = selectedZone;
+
+    const available = getAvailableUnits(zone, date);
+
+    if (!available.includes(selectedUnit)) {
+        selectedUnit = null;
+    }
+
+    const allUnits = Array.from(
+        { length: zones[zone].units },
+        (_, index) => getUnitName(zone, index + 1)
+    );
+
+    grid.innerHTML = allUnits.map(unit => {
+        const taken = !available.includes(unit);
+        const picked = selectedUnit === unit;
+
+        return `
+            <button
+                type="button"
+                class="unit ${taken ? "is-taken" : ""} ${picked ? "is-selected" : ""}"
+                data-unit="${unit}"
+                ${taken ? "disabled" : ""}
+                aria-pressed="${picked}"
+            >
+                ${unit}
+            </button>
+        `;
+    }).join("");
+
+    updateReservationSummary();
+    updateZoneAvailability();
+}
+
+function updateZoneAvailability() {
+    Object.keys(zones).forEach(zone => {
+        const count = getAvailableUnits(
+            zone,
+            $("#resDate").value
+        ).length;
+
+        const display = $(`[data-free="${zone}"]`);
+
+        if (display) {
+            display.textContent = count;
+        }
+    });
+}
+
+function updateReservationSummary() {
+    const summary = $("#resSummary");
+    const priceDisplay = $("#resPrice");
+
+    if (!summary || !priceDisplay) return;
+
+    const hours = Number($("#resHours")?.value || 1);
+
+    if (!selectedUnit) {
+        summary.textContent = "Pick a unit to continue";
+        priceDisplay.textContent = peso(0);
+        return;
+    }
+
+    const total = zones[selectedZone].price * hours;
+
+    summary.textContent =
+        `${zones[selectedZone].name} · ${selectedUnit} · ${hours} hour(s)`;
+
+    priceDisplay.textContent = peso(total);
+}
+
+function renderMyBookings() {
+    const list = $("#myBookings");
+
+    if (!list) return;
+
+    const mine = currentUser
+        ? bookings.filter(
+            booking => booking.userId === currentUser.id
+        )
+        : [];
+
+    list.innerHTML = mine.length
+        ? mine.map(booking => `
+            <li>
+                <strong>${booking.unit} · ${booking.zoneName}</strong>
+                <p>${booking.date} at ${booking.time}</p>
+                <small>${booking.hours} hour(s) · ${peso(booking.total)}</small>
+            </li>
+        `).join("")
+        : "<li>No reservations yet. Book your first unit!</li>";
+}
+
+function setupReservationForm() {
+    const dateInput = $("#resDate");
+    const timeInput = $("#resTime");
+    const hoursInput = $("#resHours");
+
+    if (!dateInput || !timeInput || !hoursInput) return;
+
+    // Use today's local date as the minimum date.
+    const today = new Date();
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.min = localToday;
+    dateInput.value = localToday;
+
+    // Business operates 24/7.
+    timeInput.innerHTML = Array.from(
+        { length: 24 },
+        (_, hour) => {
+            const value = String(hour).padStart(2, "0") + ":00";
+
+            return `<option value="${value}">${value}</option>`;
+        }
+    ).join("");
+
+    hoursInput.innerHTML = Array.from(
+        { length: 12 },
+        (_, index) => {
+            const hours = index + 1;
+
+            return `<option value="${hours}">${hours} hour(s)</option>`;
+        }
+    ).join("");
+
+    selectedZone = $("input[name='zone']:checked")?.value || "quiet";
+
+    renderUnits();
+}
+
+$$("input[name='zone']").forEach(input => {
+    input.addEventListener("change", () => {
+        selectedZone = input.value;
+        selectedUnit = null;
+
+        renderUnits();
+    });
+});
+
+$("#resDate")?.addEventListener("change", () => {
+    selectedUnit = null;
+    renderUnits();
+});
+
+$("#resHours")?.addEventListener("change", updateReservationSummary);
+
+$("#resTime")?.addEventListener("change", updateReservationSummary);
+
+$$("[data-reserve]").forEach(button => {
+    button.addEventListener("click", () => {
+        const zone = button.dataset.reserve;
+
+        selectedZone = zone;
+        selectedUnit = null;
+
+        const radio = $(`input[name='zone'][value='${zone}']`);
+
+        if (radio) radio.checked = true;
+
+        renderUnits();
+
+        $("#reserve").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+});
+
+$("#reserveForm")?.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const message = $("#resMsg");
+
+    if (!currentUser) {
+        message.textContent = "Please create an account or sign in first.";
+        openDialog($("#authDialog"));
+        return;
+    }
+
+    if (!selectedUnit) {
+        message.textContent = "Please select an available unit.";
+        return;
+    }
+
+    const date = $("#resDate").value;
+    const time = $("#resTime").value;
+    const hours = Number($("#resHours").value);
+
+    if (!date || date < $("#resDate").min) {
+        message.textContent = "Please select a valid date.";
+        return;
+    }
+
+    const available = getAvailableUnits(selectedZone, date);
+
+    if (!available.includes(selectedUnit)) {
+        message.textContent = "This unit is no longer available. Please choose another.";
+        selectedUnit = null;
+        renderUnits();
+        return;
+    }
+
+    const total = zones[selectedZone].price * hours;
+
+    const booking = {
+        id: Date.now(),
+        userId: currentUser.id,
+        zone: selectedZone,
+        zoneName: zones[selectedZone].name,
+        unit: selectedUnit,
+        date,
+        time,
+        hours,
+        total
+    };
+
+    bookings.push(booking);
+
+    saveData("moonbyte_bookings", bookings);
+
+    message.textContent = "Reservation successful! Pay at the counter.";
+
+    selectedUnit = null;
+
+    renderUnits();
+    renderMyBookings();
+
+    renderAccount();
+
+    showToast("Your unit has been reserved!");
+});
