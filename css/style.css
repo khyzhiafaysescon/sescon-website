@@ -631,3 +631,72 @@ input::placeholder {
 input[type="date"] {
     color-scheme: dark;
 }
+
+/* 13. UNIT NUMBER SELECTION */
+.unit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(55px, 1fr));
+    gap: 10px;
+}
+
+.unit-grid button,
+.unit-grid .unit {
+    min-height: 43px;
+
+    color: var(--blue);
+    background: #20202A;
+
+    border: 1px solid #393946;
+    border-radius: 8px;
+
+    font-weight: 800;
+}
+
+.unit-grid button:hover {
+    color: var(--black);
+    background: var(--blue);
+}
+
+.unit-grid button:disabled,
+.unit-grid .taken {
+    color: #777783;
+    background: #292930;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.unit-grid .selected,
+.unit-grid button[aria-pressed="true"] {
+    color: white;
+    background: var(--purple);
+    border-color: var(--purple);
+}
+
+.hint {
+    margin-top: 15px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin: 0 5px 0 10px;
+    border-radius: 50%;
+}
+
+.dot-free {
+    background: #4ADE80;
+}
+
+.dot-taken {
+    background: #71717A;
+}
+
+.dot-pick {
+    background: var(--purple);
+}
+
+
+
