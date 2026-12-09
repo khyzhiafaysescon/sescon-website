@@ -444,3 +444,72 @@ section > p {
     min-width: 150px;
 }
 
+/* 10. STUDY AND GAMING ZONES */
+#study-gaming {
+    background: var(--black);
+}
+
+/* Added: Three-column facility layout */
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.feature {
+    position: relative;
+    overflow: hidden;
+
+    padding: 30px;
+
+    background: var(--card);
+    border: 1px solid #30303C;
+    border-radius: var(--radius);
+
+    transition: .3s ease;
+}
+
+.feature:hover {
+    border-color: var(--purple);
+    box-shadow: var(--glow-purple);
+    transform: translateY(-5px);
+}
+
+/* Added: Neon top border for facility cards */
+.feature::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--blue)
+    );
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+    color: var(--white);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.feature p {
+    margin-bottom: 15px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.zone-meta {
+    padding: 12px 0;
+    color: var(--yellow) !important;
+    border-top: 1px solid #343440;
+    font-size: 11px !important;
+    font-weight: 700;
+}
