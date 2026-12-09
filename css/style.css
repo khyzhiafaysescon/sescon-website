@@ -513,3 +513,78 @@ section > p {
     font-size: 11px !important;
     font-weight: 700;
 }
+
+/* 11. RESERVATION SECTION */
+#reserve {
+    background: var(--dark);
+}
+
+.reserve-layout {
+    display: grid;
+    grid-template-columns: 1.7fr .8fr;
+    gap: 25px;
+    align-items: start;
+    margin-top: 30px;
+}
+
+/* Added: Form panels */
+.panel {
+    padding: 30px;
+
+    background: var(--card);
+    border: 1px solid #30303C;
+    border-radius: var(--radius);
+}
+
+.panel h3 {
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+fieldset {
+    margin-bottom: 25px;
+    border: none;
+}
+
+legend {
+    margin-bottom: 15px;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.choice {
+    cursor: pointer;
+}
+
+.choice input {
+    position: absolute;
+    opacity: 0;
+}
+
+.choice span {
+    display: block;
+    padding: 11px 15px;
+
+    color: var(--gray);
+    background: #20202A;
+    border: 1px solid #393946;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.choice input:checked + span {
+    color: white;
+    background: var(--purple);
+    border-color: var(--purple);
+    box-shadow: var(--glow-purple);
+}
+
