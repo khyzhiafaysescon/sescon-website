@@ -1038,3 +1038,37 @@ $("#reserveForm")?.addEventListener("submit", event => {
 
     showToast("Your unit has been reserved!");
 });
+
+// ---------- UNIT BUTTON SELECTION ----------
+
+$("#unitGrid")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-unit]");
+
+    if (!button || button.disabled) return;
+
+    selectedUnit = button.dataset.unit;
+
+    renderUnits();
+});
+
+
+// ---------- EVENT DELEGATION ----------
+
+// Handles dynamically created menu and cart buttons.
+
+document.addEventListener("click", event => {
+    const addButton = event.target.closest("[data-add-cart]");
+
+    if (addButton) {
+        addToCart(addButton.dataset.addCart);
+    }
+
+    const quantityButton = event.target.closest("[data-cart-change]");
+
+    if (quantityButton) {
+        changeCartQuantity(
+            quantityButton.dataset.cartChange,
+            quantityButton.dataset.change
+        );
+    }
+});
