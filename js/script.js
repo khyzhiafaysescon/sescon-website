@@ -746,3 +746,31 @@ $("#sessionBtn")?.addEventListener("click", () => {
 
     showToast("Your session has started. Enjoy Moonbyte!");
 });
+
+// ---------- BUY PASSES ----------
+
+$$("[data-buy]").forEach(button => {
+    button.addEventListener("click", () => {
+        if (!currentUser) {
+            switchAuthMode("signup");
+            openDialog($("#authDialog"));
+
+            showToast("Create an account to purchase a pass.");
+            return;
+        }
+
+        const minutes = Number(button.dataset.buy);
+        const price = Number(button.dataset.price);
+
+        currentUser.minutes =
+            getRemainingMinutes() + minutes;
+
+        updateUser();
+        renderAccount();
+
+        showToast(
+            `${minutes / 60} hour(s) added to your account!`
+        );
+    });
+});
+
