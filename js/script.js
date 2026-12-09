@@ -1072,3 +1072,39 @@ document.addEventListener("click", event => {
         );
     }
 });
+
+// ---------- DIALOG CLOSE BUTTONS ----------
+
+$$(".dlg-close button").forEach(button => {
+    button.addEventListener("click", () => {
+        const dialog = button.closest("dialog");
+        closeDialog(dialog);
+    });
+});
+
+
+// ---------- LIVE SESSION TIMER ----------
+
+function updateSessionTimer() {
+    if (!currentUser) return;
+
+    if (currentUser.sessionEnd) {
+        const remaining = getRemainingMinutes();
+
+        if (remaining <= 0) {
+            currentUser.minutes = 0;
+            currentUser.sessionEnd = null;
+            currentUser.sessionStart = null;
+            currentUser.sessionDuration = 0;
+
+            updateUser();
+
+            showToast("Your session time has ended.");
+        }
+
+        if ($("#accountDialog")?.open) {
+            renderAccount();
+        }
+    }
+}
+
