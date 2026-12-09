@@ -89,6 +89,46 @@
             <p>Reliable Wi-Fi and charging outlets are available for your convenience.</p>
         </section>
 
+        <section id="reserve">
+            <h2>Book / Reserve now</h2>
+            <p>Choose a zone, pick your unit number, and set your time. Pay at the counter when you arrive.</p>
+            <div class="reserve-layout">
+                <form id="reserveForm" class="panel" novalidate>
+                    <fieldset>
+                        <legend>1. Zone</legend>
+                        <div class="choice-row">
+                            <label class="choice"><input type="radio" name="zone" value="quiet" checked><span>Quiet Zone</span></label>
+                            <label class="choice"><input type="radio" name="zone" value="group"><span>Group Work Tables</span></label>
+                            <label class="choice"><input type="radio" name="zone" value="gaming"><span>Gaming Lounge</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="field-row">
+                        <label>Date <input type="date" id="resDate" required></label>
+                        <label>Start time <select id="resTime"></select></label>
+                        <label>Hours <select id="resHours"></select></label>
+                    </div>
+                    <fieldset>
+                        <legend>2. Unit number</legend>
+                        <div class="unit-grid" id="unitGrid" role="group" aria-label="Available units"></div>
+                        <p class="hint"><span class="dot dot-free"></span>Free <span class="dot dot-taken"></span>Taken <span class="dot dot-pick"></span>Your pick</p>
+                    </fieldset>
+                    <div class="summary" aria-live="polite">
+                        <div>
+                            <span class="summary-label">Your booking</span>
+                            <strong id="resSummary">Pick a unit to continue</strong>
+                        </div>
+                        <strong id="resPrice">&#8369;0</strong>
+                    </div>
+                    <button class="btn btn-solid btn-lg" type="submit">Reserve now</button>
+                    <p class="form-msg" id="resMsg" role="status"></p>
+                </form>
+                <aside class="panel">
+                    <h3>Your reservations</h3>
+                    <ul class="plain-list" id="myBookings"></ul>
+                </aside>
+            </div>
+        </section>
+
         <!--PASSES AND PRICING-->
         <section id="passes">
             <h2>Passes & Pricing</h2>
