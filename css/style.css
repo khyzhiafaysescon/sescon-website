@@ -588,3 +588,46 @@ legend {
     box-shadow: var(--glow-purple);
 }
 
+/* 12. INPUT FIELDS */
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+label {
+    color: #D4D4D8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px;
+
+    color: white;
+    background: #20202A;
+
+    border: 1px solid #393946;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: var(--glow-blue);
+}
+
+input::placeholder {
+    color: #777783;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
