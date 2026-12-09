@@ -1108,3 +1108,28 @@ function updateSessionTimer() {
     }
 }
 
+
+
+// ---------- INITIALIZATION ----------
+
+function initializeMoonbyte() {
+    renderMenu();
+    renderCart();
+
+    setupReservationForm();
+
+    renderMyBookings();
+
+    updateHeader();
+
+    if (currentUser) {
+        renderAccount();
+    }
+
+    // Update account session status every second.
+    setInterval(updateSessionTimer, 1000);
+
+    console.log("MOONBYTE CAFÉ is ready!");
+}
+
+initializeMoonbyte();
