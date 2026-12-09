@@ -804,5 +804,35 @@ input[type="date"] {
     color: var(--yellow);
 }
 
+/* 17. FOOTER AND CONTACT */
+footer {
+    padding: 65px 8%;
+    color: var(--gray);
+    background: #08080B;
+    border-top: 1px solid var(--border);
+}
+
+footer h2 {
+    margin-bottom: 20px;
+    color: var(--purple);
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+footer p {
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+footer p:last-child {
+    margin-top: 30px;
+    padding-top: 20px;
+
+    color: #71717A;
+    border-top: 1px solid #292934;
+
+    font-size: 11px;
+}
 
 
