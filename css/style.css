@@ -955,3 +955,14 @@ dialog h3 {
     margin: 10px 0;
 }
 
+/* 20. ORDER DRAWER */
+.empty {
+    margin: 15px 0;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.deliver {
+    display: block;
+    margin: 20px 0;
+}
