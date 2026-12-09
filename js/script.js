@@ -597,3 +597,152 @@ $("#logoutBtn")?.addEventListener("click", () => {
     showToast("You have signed out.");
 });
 
+// ---------- ACCOUNT STATUS / TIME LEFT ----------
+
+function updateUser() {
+    if (!currentUser) return;
+
+    const index = users.findIndex(
+        user => user.id === currentUser.id
+    );
+
+    if (index !== -1) {
+        users[index] = currentUser;
+    }
+
+    saveData("moonbyte_users", users);
+    saveData("moonbyte_currentUser", currentUser);
+}
+
+function getRemainingMinutes() {
+    if (!currentUser) return 0;
+
+    let minutes = Number(currentUser.minutes) || 0;
+
+    if (currentUser.sessionEnd) {
+        const remaining =
+            (currentUser.sessionEnd - Date.now()) / 60000;
+
+        minutes = Math.max(0, remaining);
+    }
+
+    return minutes;
+}
+
+function formatTime(minutes) {
+    const total = Math.max(0, Math.ceil(minutes));
+    const hours = Math.floor(total / 60);
+    const mins = total % 60;
+
+    return `${hours}h ${String(mins).padStart(2, "0")}m`;
+}
+
+function renderAccount() {
+    if (!currentUser) return;
+
+    const remaining = getRemainingMinutes();
+
+    $("#accName").textContent = currentUser.name + "'s Account";
+    $("#timeLeft").textContent = formatTime(remaining);
+
+    const bar = $("#timeBar");
+
+    if (bar) {
+        const total = currentUser.sessionDuration || 480;
+
+        bar.style.width = Math.min(
+            100,
+            (remaining / total) * 100
+        ) + "%";
+    }
+
+    const isActive = Boolean(
+        currentUser.sessionEnd && remaining > 0
+    );
+
+    $("#sessionNote").textContent = isActive
+        ? "Your session is currently active."
+        : "No active session.";
+
+    $("#sessionBtn").textContent = isActive
+        ? "End session"
+        : "Start session";
+
+    renderAccountBookings();
+    renderAccountOrders();
+}
+
+function renderAccountBookings() {
+    const list = $("#accBookings");
+
+    if (!list) return;
+
+    const mine = bookings.filter(
+        booking => booking.userId === currentUser.id
+    );
+
+    list.innerHTML = mine.length
+        ? mine.map(booking => `
+            <li>
+                <strong>${booking.zoneName}</strong>
+                <span>Unit: ${booking.unit}</span>
+                <p>${booking.date} at ${booking.time}</p>
+                <p>${booking.hours} hour(s) · ${peso(booking.total)}</p>
+            </li>
+        `).join("")
+        : "<li>No reservations yet.</li>";
+}
+
+function renderAccountOrders() {
+    const list = $("#accOrders");
+
+    if (!list) return;
+
+    const mine = orders.filter(
+        order => order.userId === currentUser.id
+    );
+
+    list.innerHTML = mine.length
+        ? mine.map(order => `
+            <li>
+                <strong>Order #${String(order.id).slice(-5)}</strong>
+                <p>Deliver to: ${order.unit}</p>
+                <p>${peso(order.total)}</p>
+                <small>${order.date}</small>
+            </li>
+        `).join("")
+        : "<li>No orders yet.</li>";
+}
+
+$("#sessionBtn")?.addEventListener("click", () => {
+    if (!currentUser) return;
+
+    const remaining = getRemainingMinutes();
+
+    if (currentUser.sessionEnd && remaining > 0) {
+        currentUser.minutes = Math.ceil(remaining);
+        currentUser.sessionEnd = null;
+        currentUser.sessionStart = null;
+        currentUser.sessionDuration = 0;
+
+        updateUser();
+        renderAccount();
+
+        showToast("Your session has ended.");
+        return;
+    }
+
+    if (remaining <= 0) {
+        showToast("You have no time left. Please buy a pass.");
+        return;
+    }
+
+    currentUser.sessionDuration = remaining;
+    currentUser.sessionStart = Date.now();
+    currentUser.sessionEnd = Date.now() + remaining * 60000;
+
+    updateUser();
+    renderAccount();
+
+    showToast("Your session has started. Enjoy Moonbyte!");
+});
