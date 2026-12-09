@@ -52,6 +52,15 @@
         <section id="menu">
             <h2>Our Menu</h2>
             <p>Enjoy coffee, specialty drinks, energy drinks, snacks, pastries, and quick meals during your visit.</p>
+            <div class="tabs" role="tablist" aria-label="Menu categories">
+                <button role="tab" class="tab is-active" data-cat="drinks" aria-selected="true">Drinks</button>
+                <button role="tab" class="tab" data-cat="meals" aria-selected="false">Meals</button>
+                <button role="tab" class="tab" data-cat="desserts" aria-selected="false">Desserts</button>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+            <div class="center">
+                <button class="btn btn-ghost" id="viewMore" type="button">View more</button>
+            </div>
         </section>
 
         <!--STUDY AND GAMING-->
