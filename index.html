@@ -151,7 +151,7 @@
                 <p class="price">&#8369;110</p>
                 <button class="btn btn-ghost" data-buy="180" data-price="110" type="button">Add 3 hours to my account</button>
             </div>
-            
+
         </section>
 
         <!--KEY FEATURES-->
@@ -176,5 +176,57 @@
         <p>Social Media: @moonbytecafebuk</p>
         <p>2026 MOONBYTE CAFE | Developed by Khyzhia Fay A. Sescon</p>
     </footer>
+
+    <dialog id="authDialog">
+        <form method="dialog" class="dlg-close"><button aria-label="Close">&times;</button></form>
+        <div class="tabs tabs-small">
+            <button class="tab is-active" data-auth="signup" type="button">Make an account</button>
+            <button class="tab" data-auth="login" type="button">Sign in</button>
+        </div>
+        <form id="authForm" novalidate>
+            <label id="nameWrap">Full name <input id="authName" autocomplete="name"></label>
+            <label>Email or phone <input id="authId" autocomplete="username" required></label>
+            <label>4-digit PIN <input id="authPin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label>
+            <p class="form-msg" id="authMsg" role="alert"></p>
+            <button class="btn btn-solid" type="submit" id="authSubmit">Create account</button>
+        </form>
+        <p class="fine">Demo only: accounts are saved in this browser, not on a server.</p>
+    </dialog>
+
+    <dialog id="accountDialog" class="drawer">
+        <form method="dialog" class="dlg-close"><button aria-label="Close">&times;</button></form>
+        <h2 id="accName">My account</h2>
+        <div class="status-card">
+            <span class="summary-label">Time left</span>
+            <strong class="time-left" id="timeLeft">0h 00m</strong>
+            <div class="bar"><div id="timeBar"></div></div>
+            <p class="hint" id="sessionNote">No active session</p>
+            <div class="btn-row">
+                <button class="btn btn-solid" id="sessionBtn" type="button">Start session</button>
+                <a class="btn btn-ghost" href="#passes" id="topUpLink">Add time</a>
+            </div>
+        </div>
+        <h3>Reservations</h3>
+        <ul class="plain-list" id="accBookings"></ul>
+        <h3>Orders</h3>
+        <ul class="plain-list" id="accOrders"></ul>
+        <button class="btn btn-ghost" id="logoutBtn" type="button">Sign out</button>
+    </dialog>
+
+    <dialog id="cartDialog" class="drawer">
+        <form method="dialog" class="dlg-close"><button aria-label="Close">&times;</button></form>
+        <h2>Your order</h2>
+        <ul class="plain-list" id="cartItems"></ul>
+        <p class="empty" id="cartEmpty">Nothing here yet. Pick something from the menu.</p>
+        <label class="deliver">Deliver to unit number
+            <input id="deliverUnit" placeholder="e.g. PC3, Q5, T2">
+        </label>
+        <div class="summary"><span class="summary-label">Total</span><strong id="cartTotal">&#8369;0</strong></div>
+        <p class="form-msg" id="cartMsg" role="status"></p>
+        <button class="btn btn-solid btn-lg" id="placeOrder" type="button">Place order</button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/script.js"></script>
 </body>
 </html>
