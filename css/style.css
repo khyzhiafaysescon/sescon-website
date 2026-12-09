@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 
 /* 2. COLOR VARIABLES */
@@ -1100,4 +1100,41 @@ dialog h3 {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
     }
+}
+
+
+/* BOLD DISPLAY FONT */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+/* HERO TITLE */
+.hero h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.1;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ALL SECTION HEADINGS */
+section h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* CARD HEADINGS */
+.feature h3,
+.menu-card h3 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* KEEP MOONBYTE CAFÉ LOGO BOLD */
+header h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
