@@ -233,3 +233,56 @@ let activeCategory = "drinks";
 let showAllItems = false;
 let selectedUnit = null;
 let selectedZone = "quiet";
+
+// ---------- MENU DISPLAY ----------
+
+function renderMenu() {
+    const grid = $("#menuGrid");
+
+    if (!grid) return;
+
+    const filteredItems = menuItems.filter(
+        item => item.category === activeCategory
+    );
+
+    const visibleItems = showAllItems
+        ? filteredItems
+        : filteredItems.slice(0, 3);
+
+    grid.innerHTML = visibleItems.map(item => `
+        <article class="menu-card">
+            <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+            >
+
+            <div class="menu-card-content">
+                <h3>${item.name}</h3>
+                <p>${item.description}</p>
+
+                <div class="menu-card-bottom">
+                    <strong>${peso(item.price)}</strong>
+
+                    <button
+                        class="btn btn-solid"
+                        type="button"
+                        data-add-cart="${item.id}"
+                    >
+                        Add to Order
+                    </button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+
+    const viewMore = $("#viewMore");
+
+    if (viewMore) {
+        viewMore.textContent = showAllItems
+            ? "Show less"
+            : "View more";
+
+        viewMore.hidden = filteredItems.length <= 3;
+    }
+}
