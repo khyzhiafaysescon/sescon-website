@@ -460,3 +460,140 @@ $("#placeOrder")?.addEventListener("click", () => {
     showToast("Order placed successfully! Pay at the counter.");
 });
 
+// ---------- ACCOUNT / SIGN IN ----------
+
+function switchAuthMode(mode) {
+    const signup = mode === "signup";
+
+    $("#nameWrap").hidden = !signup;
+    $("#authSubmit").textContent = signup
+        ? "Create account"
+        : "Sign in";
+
+    $("#authMsg").textContent = "";
+
+    $$("[data-auth]").forEach(button => {
+        button.classList.toggle(
+            "is-active",
+            button.dataset.auth === mode
+        );
+    });
+}
+
+$$("[data-auth]").forEach(button => {
+    button.addEventListener("click", () => {
+        switchAuthMode(button.dataset.auth);
+    });
+});
+
+$("#accountBtn")?.addEventListener("click", () => {
+    if (currentUser) {
+        renderAccount();
+        openDialog($("#accountDialog"));
+    } else {
+        switchAuthMode("signup");
+        openDialog($("#authDialog"));
+    }
+});
+
+$("#authForm")?.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = $("#authName").value.trim();
+    const loginId = $("#authId").value.trim().toLowerCase();
+    const pin = $("#authPin").value.trim();
+
+    const signupMode = !$("#nameWrap").hidden;
+    const message = $("#authMsg");
+
+    if (!loginId || !/^\d{4}$/.test(pin)) {
+        message.textContent = "Enter your email or phone and a valid 4-digit PIN.";
+        return;
+    }
+
+    if (signupMode) {
+        if (!name) {
+            message.textContent = "Please enter your full name.";
+            return;
+        }
+
+        const alreadyExists = users.find(
+            user => user.loginId === loginId
+        );
+
+        if (alreadyExists) {
+            message.textContent = "This account already exists. Please sign in.";
+            return;
+        }
+
+        const newUser = {
+            id: Date.now(),
+            name,
+            loginId,
+            pin,
+            minutes: 0,
+            sessionEnd: null,
+            sessionStart: null,
+            sessionDuration: 0
+        };
+
+        users.push(newUser);
+        currentUser = newUser;
+
+        saveData("moonbyte_users", users);
+        saveData("moonbyte_currentUser", currentUser);
+
+        $("#authForm").reset();
+        closeDialog($("#authDialog"));
+
+        updateHeader();
+        renderAccount();
+
+        showToast("Welcome to Moonbyte Café, " + name + "!");
+    } else {
+        const user = users.find(
+            account =>
+                account.loginId === loginId &&
+                account.pin === pin
+        );
+
+        if (!user) {
+            message.textContent = "Incorrect account details. Please try again.";
+            return;
+        }
+
+        currentUser = user;
+
+        saveData("moonbyte_currentUser", currentUser);
+
+        $("#authForm").reset();
+        closeDialog($("#authDialog"));
+
+        updateHeader();
+        renderAccount();
+
+        showToast("Welcome back, " + user.name + "!");
+    }
+});
+
+function updateHeader() {
+    const button = $("#accountBtn");
+
+    if (!button) return;
+
+    button.textContent = currentUser
+        ? "My Account"
+        : "Sign in";
+}
+
+$("#logoutBtn")?.addEventListener("click", () => {
+    currentUser = null;
+
+    saveData("moonbyte_currentUser", null);
+
+    closeDialog($("#accountDialog"));
+    updateHeader();
+
+    showToast("You have signed out.");
+});
+
