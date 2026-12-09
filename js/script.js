@@ -286,3 +286,26 @@ function renderMenu() {
         viewMore.hidden = filteredItems.length <= 3;
     }
 }
+
+// Menu category buttons
+
+$$("[data-cat]").forEach(button => {
+    button.addEventListener("click", () => {
+        activeCategory = button.dataset.cat;
+        showAllItems = false;
+
+        $$("[data-cat]").forEach(tab => {
+            const active = tab === button;
+
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", String(active));
+        });
+
+        renderMenu();
+    });
+});
+
+$("#viewMore")?.addEventListener("click", () => {
+    showAllItems = !showAllItems;
+    renderMenu();
+});
