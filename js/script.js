@@ -219,3 +219,17 @@ const zones = {
         price: 60
     }
 };
+
+// ---------- SAVED INFORMATION ----------
+
+let users = loadData("moonbyte_users", []);
+let currentUser = loadData("moonbyte_currentUser", null);
+
+let cart = loadData("moonbyte_cart", []);
+let bookings = loadData("moonbyte_bookings", []);
+let orders = loadData("moonbyte_orders", []);
+
+let activeCategory = "drinks";
+let showAllItems = false;
+let selectedUnit = null;
+let selectedZone = "quiet";
