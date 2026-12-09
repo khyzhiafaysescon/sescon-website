@@ -67,3 +67,60 @@ button {
     color: white;
     background: var(--purple);
 }
+
+/* 4. HEADER AND NAVIGATION */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 18px 6%;
+
+    background: rgba(10, 10, 10, .94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+header h1 {
+    color: var(--white);
+    font-family: 'Anton', sans-serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+header h1::first-letter {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+nav a:hover {
+    color: var(--blue);
+    text-shadow: var(--glow-blue);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
