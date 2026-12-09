@@ -1089,3 +1089,15 @@ dialog h3 {
         border-radius: 18px 18px 0 0;
     }
 }
+
+/* 24. ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
