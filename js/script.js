@@ -147,3 +147,75 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600",
         description: "A tasty and satisfying pasta meal."
     },
+
+    // DESSERTS
+    {
+        id: 13,
+        name: "Chocolate Cake",
+        category: "desserts",
+        price: 115,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+        description: "Moist chocolate cake with frosting."
+    },
+    {
+        id: 14,
+        name: "Blueberry Cheesecake",
+        category: "desserts",
+        price: 135,
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600",
+        description: "Creamy cheesecake with blueberry topping."
+    },
+    {
+        id: 15,
+        name: "Cookies",
+        category: "desserts",
+        price: 65,
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600",
+        description: "Freshly baked chocolate chip cookies."
+    },
+    {
+        id: 16,
+        name: "Waffles",
+        category: "desserts",
+        price: 125,
+        image: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=600",
+        description: "Golden waffles with sweet toppings."
+    },
+    {
+        id: 17,
+        name: "Cinnamon Roll",
+        category: "desserts",
+        price: 90,
+        image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600",
+        description: "Soft cinnamon roll with icing."
+    },
+    {
+        id: 18,
+        name: "Brownie Bites",
+        category: "desserts",
+        price: 80,
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600",
+        description: "Rich and fudgy chocolate brownies."
+    }
+];
+
+const zones = {
+    quiet: {
+        name: "Quiet Study Zone",
+        prefix: "Q",
+        units: 8,
+        price: 40
+    },
+    group: {
+        name: "Group Work Tables",
+        prefix: "T",
+        units: 4,
+        price: 120
+    },
+    gaming: {
+        name: "Gaming Lounge",
+        prefix: "PC",
+        units: 10,
+        price: 60
+    }
+};
