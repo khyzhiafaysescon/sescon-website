@@ -1138,3 +1138,362 @@ header h1 {
     font-weight: 800;
     letter-spacing: 2px;
 }
+
+
+/* HERO BACKGROUND GRADIENT */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 5, 15, 0.95),
+            rgba(35, 12, 55, 0.65),
+            rgba(8, 5, 15, 0.15)
+        ),
+        linear-gradient(
+            0deg,
+            #09070e,
+            transparent 45%
+        );
+}
+
+.hero h2,
+.hero p,
+.hero button,
+.hero a {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+
+
+/* SECTION BACKGROUNDS */
+main > section:not(.hero) {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(168, 85, 247, 0.13),
+            transparent 45%
+        ),
+        #100c18;
+}
+
+main > section:nth-of-type(even):not(.hero) {
+    background:
+        radial-gradient(
+            circle at bottom left,
+            rgba(39, 200, 245, 0.09),
+            transparent 45%
+        ),
+        #09070e;
+}
+
+
+
+
+
+/* =========================================
+   MOONBYTE CAFÉ — CYBERPUNK ADDITIONS
+   Paste at the bottom of css/style.css
+========================================= */
+
+:root {
+    --mb-bg: #090713;
+    --mb-panel: rgba(24, 16, 43, 0.82);
+    --mb-purple: #9b5cff;
+    --mb-cyan: #35ddf5;
+    --mb-white: #f4efff;
+}
+
+/* Overall atmosphere */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(113, 56, 216, 0.16), transparent 38%),
+        radial-gradient(ellipse at 85% 55%, rgba(37, 217, 242, 0.09), transparent 35%),
+        var(--mb-bg);
+    color: var(--mb-white);
+}
+
+/* Soft ambient light over the page */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(155, 92, 255, 0.08), transparent 45%);
+}
+
+/* Header */
+header {
+    background: rgba(9, 7, 19, 0.82);
+    border-bottom: 1px solid rgba(155, 92, 255, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Hero image and gradient overlay */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero img {
+    filter: saturate(1.12) brightness(0.78);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(9, 7, 19, 0.94), rgba(9, 7, 19, 0.48) 58%, rgba(9, 7, 19, 0.2)),
+        linear-gradient(0deg, var(--mb-bg), transparent 45%);
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Section backgrounds — layered, not plain black */
+main > section:not(.hero) {
+    position: relative;
+    background: transparent;
+}
+
+main > section:not(.hero):nth-of-type(even)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(113, 56, 216, 0.075),
+        transparent 55%,
+        rgba(37, 217, 242, 0.045)
+    );
+}
+
+/* Section heading accent */
+section h2 {
+    text-shadow: 0 0 22px rgba(155, 92, 255, 0.2);
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 58px;
+    height: 3px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--mb-purple), var(--mb-cyan));
+    box-shadow: 0 0 12px rgba(53, 221, 245, 0.35);
+}
+
+/* Glass-style cards */
+.menu-card,
+.feature,
+.price-card,
+.highlight-card {
+    background: var(--mb-panel);
+    border: 1px solid rgba(155, 92, 255, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 220ms ease, border-color 220ms ease,
+                box-shadow 220ms ease;
+}
+
+.menu-card:hover,
+.feature:hover,
+.price-card:hover,
+.highlight-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(53, 221, 245, 0.55);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.28),
+        0 0 18px rgba(155, 92, 255, 0.12);
+}
+
+/* Menu image hover */
+.menu-card img {
+    transition: transform 350ms ease;
+}
+
+.menu-card:hover img {
+    transform: scale(1.045);
+}
+
+/* Buttons */
+.btn {
+    transition: transform 180ms ease, box-shadow 180ms ease,
+                filter 180ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 0 18px rgba(155, 92, 255, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Inputs and selection fields */
+input,
+select,
+textarea {
+    accent-color: var(--mb-purple);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--mb-cyan);
+    box-shadow: 0 0 0 3px rgba(53, 221, 245, 0.12);
+}
+
+/* Dialogs */
+dialog {
+    background: #120d21;
+    color: var(--mb-white);
+    border: 1px solid rgba(155, 92, 255, 0.42);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(113, 56, 216, 0.2);
+}
+
+dialog::backdrop {
+    background: rgba(3, 2, 9, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(
+        180deg,
+        rgba(9, 7, 19, 0.3),
+        rgba(35, 17, 62, 0.85)
+    );
+    border-top: 1px solid rgba(155, 92, 255, 0.2);
+}
+
+/* Scroll reveal — activated by the JavaScript below */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Floating back-to-top button */
+#moonbyteTopButton {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1000;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(53, 221, 245, 0.55);
+    border-radius: 50%;
+    background: rgba(24, 16, 43, 0.92);
+    color: var(--mb-cyan);
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 200ms ease, transform 200ms ease,
+                visibility 200ms ease, box-shadow 200ms ease;
+    backdrop-filter: blur(10px);
+}
+
+#moonbyteTopButton.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#moonbyteTopButton:hover {
+    box-shadow: 0 0 18px rgba(53, 221, 245, 0.3);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+    .hero::before {
+        background:
+            linear-gradient(0deg, rgba(9, 7, 19, 0.96), rgba(9, 7, 19, 0.35)),
+            linear-gradient(90deg, rgba(9, 7, 19, 0.35), transparent);
+    }
+
+    #moonbyteTopButton {
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+
+/* Active navigation glow */
+nav a.is-active {
+    color: #35ddf5;
+    text-shadow: 0 0 10px rgba(53, 221, 245, 0.55);
+}

@@ -1133,3 +1133,148 @@ function initializeMoonbyte() {
 }
 
 initializeMoonbyte();
+
+// Require login before adding items to cart
+document.addEventListener("click", event => {
+    const addButton = event.target.closest("[data-add-cart]");
+
+    if (addButton && !currentUser) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        showToast("Please sign in before ordering.");
+        switchAuthMode("signup");
+        openDialog($("#authDialog"));
+    }
+}, true);
+
+// Require login before opening cart
+$("#cartBtn")?.addEventListener("click", event => {
+    if (!currentUser) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        showToast("Please sign in first.");
+        switchAuthMode("signup");
+        openDialog($("#authDialog"));
+    }
+}, true);
+
+// Require login before starting a reservation
+document.addEventListener("click", event => {
+    const reserveButton = event.target.closest("[data-reserve]");
+
+    if (reserveButton && !currentUser) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        showToast("Please sign in before booking.");
+        switchAuthMode("signup");
+        openDialog($("#authDialog"));
+    }
+}, true);
+
+// Check account before submitting reservation
+$("#reserveForm")?.addEventListener("submit", event => {
+    if (!currentUser) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        showToast("Please sign in before making a reservation.");
+        switchAuthMode("signup");
+        openDialog($("#authDialog"));
+    }
+}, true);
+
+
+
+// =========================================
+// MOONBYTE CAFÉ — CYBERPUNK INTERACTIONS
+// Add this below your existing JavaScript
+// =========================================
+
+
+// 1. SCROLL REVEAL ANIMATIONS
+
+const revealElements = document.querySelectorAll(
+    "main > section, .menu-card, .feature, .price-card, .highlight-card"
+);
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        element.classList.add("reveal-on-scroll");
+        revealObserver.observe(element);
+    });
+}
+
+
+// 2. BACK TO TOP BUTTON
+
+const topButton = document.createElement("button");
+
+topButton.id = "moonbyteTopButton";
+topButton.type = "button";
+topButton.innerHTML = "↑";
+topButton.setAttribute("aria-label", "Back to top");
+
+document.body.appendChild(topButton);
+
+window.addEventListener("scroll", () => {
+    topButton.classList.toggle(
+        "is-visible",
+        window.scrollY > 400
+    );
+});
+
+topButton.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+
+// 3. ACTIVE NAVIGATION HIGHLIGHT
+
+const navLinks = document.querySelectorAll(
+    'nav a[href^="#"]'
+);
+
+const navSections = [...navLinks]
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(section => section);
+
+if ("IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    const active =
+                        link.getAttribute("href") ===
+                        "#" + entry.target.id;
+
+                    link.classList.toggle("is-active", active);
+                });
+            }
+        });
+    }, {
+        rootMargin: "-30% 0px -60% 0px"
+    });
+
+    navSections.forEach(section => {
+        navObserver.observe(section);
+    });
+}
+
+console.log("MOONBYTE Cyberpunk effects activated!");
